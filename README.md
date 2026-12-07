@@ -27,7 +27,6 @@ python -m venv .venv
 ├─ main 入口：src/main.py            # 主程序：按模块串联四个板块
 ├─ src/
 │  ├─ preprocess.py                  # 板块1 音频前期处理（读wav/归一化/分帧）
-│  ├─ preprocess_m.py                # 板块1 历史文件名兼容入口
 │  ├─ segment_notes.py               # 板块2 时域端点检测与单音切分
 │  ├─ calc_goertzel_spectrum.py      # 板块3 Goertzel 离散谱 + L2 归一化
 │  ├─ match_filter_decision.py       # 板块4 匹配滤波与最大值判决

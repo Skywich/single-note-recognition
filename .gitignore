@@ -24,6 +24,7 @@ data/demo_*
 
 # 本地临时检查目录（不入库）
 .scratch_*/
+.pip-tmp/
 
 # 创建测试音频用的 reaper 工程
 ./generate_test_audio/*

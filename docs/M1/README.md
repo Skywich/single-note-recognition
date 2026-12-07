@@ -1,9 +1,10 @@
 > **合并说明（组长）**：本文件原为 `preprocess` 分支的根目录 README，合并进 `main` 时
 > 为避免与主 README 冲突，内容原样移到 `docs/M1/README.md` 保存。板块 1 的代码现在
-> 位于 `src/preprocess.py`（规范实现，`src/preprocess_m.py` 为同接口的兼容入口）。
+> 位于 `src/preprocess.py`（唯一实现）。
 > 文中“根目录/src”等路径已按新位置改成相对本文件的链接。
-> 注：`src/demo_preprocess.py` 已按组长要求删除（板块1 的自检/演示脚本不再随主流程保留），
-> 文中涉及该脚本的命令与文件表仅作历史记录，已不可运行。
+> 注：`src/demo_preprocess.py` 与 `src/preprocess_m.py` 已按组长要求删除（与主程序流程
+> 无关的自检/兼容脚本），文中涉及这两个文件的命令与文件表仅作历史记录，已不可运行；
+> 统一从 `preprocess`（即 `src/preprocess.py`）导入。
 
 # 音频前期处理模块（M1）README
 

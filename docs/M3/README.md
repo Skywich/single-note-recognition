@@ -8,6 +8,8 @@
 > **合并说明（组长）**：M3 已合并进 `main` 并统一迁入 `src/`；本文档保留组员
 > 原始内容，文中出现的“根目录 `calc_goertzel_spectrum.py`”“`python -m unittest
 > discover -s tests`”等路径/命令仍然有效，只是模块文件位置改为 `src/`。
+> 另：M1 的 `preprocess_m.py` 已在合并后删除，板块 1 统一用 `src/preprocess.py`
+> （模块名 `preprocess`），下文涉及 `preprocess_m` 的路径仅作历史参考。
 
 ## 先读哪一份
 
