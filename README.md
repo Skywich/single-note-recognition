@@ -46,17 +46,20 @@ python demo.py
 |---|---|---|---|
 | 1 音频前期处理 | Skywich | `src/preprocess.py`、`src/preprocess_m.py`、`src/demo_preprocess.py` | `preprocess(audio_path, frame_ms=25, hop_ms=10) -> dict` |
 | 2 音频时域处理 | banS | 待生成 `src/segment_notes.py` | `segment_notes(data_dict) -> list[np.ndarray]` |
-| 3 音频频域处理 | 天启 | 合并中 | `calc_goertzel_spectrum(note_signal, sr, target_freqs) -> np.ndarray` |
+| 3 音频频域处理 | 天启 | `calc_goertzel_spectrum.py`、`tests/test_m3.py`、`docs/M3/` | `calc_goertzel_spectrum(note_signal, sr, target_freqs) -> np.ndarray` |
 | 4 匹配滤波与判决 | saku | 合并中 | `match_filter_decision(S_i, templates) -> (idx, max_corr)` |
 | 5 GUI 与标准音 | FeO | 合并中 | `RecognitionGUI` / `launch_gui` |
 
-模块 1 的详细说明见 [docs/音频前期处理脚本计划.md](docs/音频前期处理脚本计划.md)，
-实现说明见根目录分支合并记录与后续 `src/` 内各文件 docstring。
+模块 1 说明见 [docs/音频前期处理脚本计划.md](docs/音频前期处理脚本计划.md)；
+模块 3 的原理、代码讲解、用法见 [docs/M3/README.md](docs/M3/README.md)。
+合并完成后所有模块统一迁入 `src/`，由 `src/main.py` 串联。
 
 ## 文件
 
 - `demo.py`：完整可运行的单音 + 乐句识别 Demo（组长的参考实现，仅依赖 numpy）
+- `calc_goertzel_spectrum.py`：模块 3（合并后迁入 `src/`）
 - `src/`：各板块模块（合并完成后统一放这里）
 - `data/`：测试音频与标准音数据
+- `tests/`：单元自检
 - `requirements.txt`：Windows 环境依赖
 - `.venv/`：Windows 虚拟环境，不要提交到 git
