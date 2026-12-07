@@ -65,7 +65,8 @@ def make_tone(frequency: float) -> np.ndarray:
 
 
 def main() -> None:
-    out_dir = Path(__file__).resolve().parent / "standard_notes"
+    # 合并后标准音数据统一放在仓库根目录的 data/standard_notes/ 下。
+    out_dir = Path(__file__).resolve().parents[1] / "data" / "standard_notes"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for note_name, frequency in NOTES:

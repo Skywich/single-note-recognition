@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Tkinter GUI for the frequency-domain matched-filter piano-note project.
 
-Expected team interfaces in the same folder:
+Expected team interfaces in the same folder (合并后统一位于 src/):
   preprocess.py:
       preprocess_audio(audio_path, frame_ms=25, hop_ms=10) -> dict
       dict contains y_raw, frames, sr, frame_len, hop_len
@@ -15,11 +15,19 @@ Expected team interfaces in the same folder:
 
 The GUI intentionally calls the above modules rather than reimplementing the
 team's main algorithm. See README.md for the agreed function signatures.
+
+合并说明（组长整理）：
+  · 26 个音的音名与频率不再在 GUI 里重复定义，统一从 calc_goertzel_spectrum
+    导入 NOTE_NAMES / TARGET_FREQS，避免行序与模板矩阵不一致；
+  · 标准音模板矩阵默认放在仓库 data/templates_B3_C6.npy；
+  · 启动时把 src/ 加入 sys.path，`python src/gui.py` 与 `python -m src.main --gui`
+    都能正常加载同目录的其它板块模块。
 """
 from __future__ import annotations
 
 import csv
 import importlib
+import sys
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
@@ -29,17 +37,16 @@ import numpy as np
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
-NOTES = [
-    ("B3", 246.94), ("C4", 261.62), ("C#4", 277.18), ("D4", 293.66),
-    ("D#4", 311.12), ("E4", 329.62), ("F4", 349.22), ("F#4", 369.99),
-    ("G4", 391.99), ("G#4", 415.30), ("A4", 440.00), ("A#4", 466.16),
-    ("B4", 493.88), ("C5", 523.25), ("C#5", 554.36), ("D5", 587.33),
-    ("D#5", 622.25), ("E5", 659.25), ("F5", 698.45), ("F#5", 739.98),
-    ("G5", 783.99), ("G#5", 830.60), ("A5", 880.00), ("A#5", 932.32),
-    ("B5", 987.76), ("C6", 1046.50),
-]
-NOTE_NAMES = [name for name, _ in NOTES]
-TARGET_FREQS = np.asarray([freq for _, freq in NOTES], dtype=np.float64)
+# --- 让同目录的板块模块可以被 importlib 加载（无论从哪个工作目录启动）---
+SRC_DIR = Path(__file__).resolve().parent
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from calc_goertzel_spectrum import NOTE_NAMES, TARGET_FREQS  # noqa: E402
+
+#: 26 个标准音的数据文件（合并后统一放在仓库 data/standard_notes/）
+DATA_DIR = SRC_DIR.parent / "data"
+
 
 
 def import_team_function(module_name: str, candidate_names: tuple[str, ...]) -> Callable:
@@ -47,7 +54,7 @@ def import_team_function(module_name: str, candidate_names: tuple[str, ...]) -> 
         module = importlib.import_module(module_name)
     except Exception as exc:
         raise RuntimeError(
-            f"无法导入 {module_name}.py。请把组员对应的 Python 文件放到 gui.py 同一目录。\n"
+            f"无法导入 {module_name}.py。请确认对应板块模块位于 src/ 目录。\n"
             f"原始错误：{exc}"
         ) from exc
     for name in candidate_names:
@@ -71,7 +78,7 @@ def load_template_matrix(template_path: str | Path) -> np.ndarray:
     path = Path(template_path)
     if not path.exists():
         raise FileNotFoundError(
-            f"找不到模板文件：{path}\n请先运行 build_templates.py 生成 templates_B3_C6.npy。"
+            f"找不到模板文件：{path}\n请先运行 src/build_templates.py 生成 templates_B3_C6.npy。"
         )
     matrix = np.asarray(np.load(path), dtype=np.float64)
     if matrix.shape != (26, 26):
@@ -135,7 +142,7 @@ def run_recognition(audio_path: str | Path, template_path: str | Path) -> tuple[
         results.append({
             "index": segment_index,
             "note": NOTE_NAMES[best_idx],
-            "frequency_hz": NOTES[best_idx][1],
+            "frequency_hz": float(TARGET_FREQS[best_idx]),
             "correlation": float(max_corr),
             "duration_s": float(note_signal.size / sample_rate),
             "top3": top3,
@@ -153,9 +160,11 @@ class NoteRecognitionGUI:
         self.root.geometry("1120x760")
         self.root.minsize(900, 620)
 
-        self.base_dir = Path(__file__).resolve().parent
+        self.base_dir = SRC_DIR
         self.audio_path_var = tk.StringVar()
-        self.template_path_var = tk.StringVar(value=str(self.base_dir / "templates_B3_C6.npy"))
+        self.template_path_var = tk.StringVar(
+            value=str(DATA_DIR / "templates_B3_C6.npy")
+        )
         self.status_var = tk.StringVar(value="请选择待识别的 WAV 音频文件。")
         self.summary_var = tk.StringVar(value="尚未进行识别")
         self.sequence_var = tk.StringVar(value="识别结果：--")

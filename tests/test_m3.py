@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+# 模块 3 合并后统一放在 src/ 下；这里把 src/ 加入 sys.path 以保持平铺导入。
+sys.path.insert(0, str(ROOT / "src"))
 
 from calc_goertzel_spectrum import (  # noqa: E402
     NOTE_NAMES,

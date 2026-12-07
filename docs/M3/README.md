@@ -2,8 +2,12 @@
 
 > **模块**：M3 音频频域处理（Goertzel + L2 能量归一化）
 > **负责人**：天启
-> **代码**：仓库根目录的 `calc_goertzel_spectrum.py`
+> **代码**：合并后位于 `src/calc_goertzel_spectrum.py`（原在仓库根目录）
 > **版本**：v2.0，26 个音（B3–C6），`N = M = 26`
+>
+> **合并说明（组长）**：M3 已合并进 `main` 并统一迁入 `src/`；本文档保留组员
+> 原始内容，文中出现的“根目录 `calc_goertzel_spectrum.py`”“`python -m unittest
+> discover -s tests`”等路径/命令仍然有效，只是模块文件位置改为 `src/`。
 
 ## 先读哪一份
 
@@ -44,6 +48,6 @@
 
 | 文件 | 作用 |
 |---|---|
-| `../../calc_goertzel_spectrum.py` | M3 模块 |
+| `../../src/calc_goertzel_spectrum.py` | M3 模块（合并后迁入 `src/`） |
 | `../../tests/test_m3.py` | M3 单元自检 |
-| `../../requirements.txt` | 依赖（只有 NumPy） |
+| `../../requirements.txt` | 依赖（numpy；全组另需 scipy / matplotlib） |
