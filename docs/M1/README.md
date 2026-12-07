@@ -10,10 +10,10 @@
 
 > **项目**：《信号与系统（1）》课程项目——基于频域匹配滤波的钢琴音阶识别
 > **模块**：M1 音频前期处理（读 wav → 幅度归一化 → 分帧）
-> **规范实现**：[../../src/preprocess_m.py](../../src/preprocess_m.py)（`../../src/preprocess.py` 是同接口的参考实现，下游统一用 `preprocess_m.py`）
+> **规范实现**：[../../src/preprocess.py](../../src/preprocess.py)（合并后唯一实现；原 `preprocess_m.py` 已删除）
 > **接口版本**：v1.0（冻结）　**更新日期**：2026-11-08
 > **下游**：M2 时域分割、M3 Goertzel、M4 匹配滤波、M5 GUI
-> **配套文档**：[设计计划](../音频前期处理脚本计划.md)
+> **配套文档**：设计计划（原 `docs/音频前期处理脚本计划.md`，收尾清理时已删除）
 
 ---
 
@@ -311,11 +311,11 @@ n_frames = 1                                   # L <  frame_len（补零）
 
 | 文件 | 作用 |
 |---|---|
-| [src/preprocess_m.py](../../src/preprocess_m.py) | 本模块的**规范实现**，下游统一 import 这个 |
-| [src/preprocess.py](../../src/preprocess.py) | 同接口的参考实现；下游不需要用它 |
-| [src/demo_preprocess.py](../../src/demo_preprocess.py) | 生成测试 wav、跑通、4 项自检、画图 |
+| [src/preprocess.py](../../src/preprocess.py) | 本模块的**唯一实现**，下游统一 import 这个 |
+| ~~src/preprocess_m.py~~ | 已删除（与 `preprocess.py` 同一实现，兼容入口不再保留） |
+| ~~src/demo_preprocess.py~~ | 已删除（自检脚本，功能由主程序与各模块自检覆盖） |
 | [requirements.txt](../../requirements.txt) | 依赖清单 |
-| [docs/音频前期处理脚本计划.md](../音频前期处理脚本计划.md) | 接口设计与算法依据 |
+| ~~docs/音频前期处理脚本计划.md~~ | 已删除（接口设计文档，收尾清理时移除） |
 | [docs/images/preprocess_demo.png](../images/preprocess_demo.png) | demo 预期输出图 |
 
 ---
@@ -324,7 +324,7 @@ n_frames = 1                                   # L <  frame_len（补零）
 
 - 当前接口版本：**v1.0**，5 个键、归一化方式、帧数公式均已冻结。
 - 任何改动（键名、键数量、归一化方式、分帧规则）必须：
-  1. 先更新 [docs/音频前期处理脚本计划.md](../音频前期处理脚本计划.md) 并升版本号；
-  2. 再改 `src/preprocess_m.py`；
+  1. 先更新本模块设计说明（原 `docs/音频前期处理脚本计划.md`，已删除）并升版本号；
+  2. 再改 `src/preprocess.py`；
   3. 通知 M2/M3/M4/M5。
 - 禁止“代码先改、文档后补”，否则下游会拿到不一致的契约。

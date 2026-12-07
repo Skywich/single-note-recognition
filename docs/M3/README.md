@@ -51,5 +51,5 @@
 | 文件 | 作用 |
 |---|---|
 | `../../src/calc_goertzel_spectrum.py` | M3 模块（合并后迁入 `src/`） |
-| `../../tests/test_m3.py` | M3 单元自检 |
+| ~~`../../tests/test_m3.py`~~ | 已删除（收尾清理时移除；改用 `python src\calc_goertzel_spectrum.py` 自检） |
 | `../../requirements.txt` | 依赖（numpy；全组另需 scipy / matplotlib） |

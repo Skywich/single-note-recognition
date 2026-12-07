@@ -35,12 +35,13 @@ python -m venv .venv
 │  └─ generate_standard_notes.py     # 生成 26 个标准音 WAV
 ├─ data/
 │  ├─ test_audio.wav                 # 验收用测试音频（7 个单音：E4 D4 C4 D4 E4 E4 E4）
+│  ├─ test_audio/                    # 波形对比实验音频（piano/saw/square/triangle 的 C4–C5 音阶）
 │  ├─ templates_B3_C6.npy            # 26×26 L2 归一化模板矩阵（M4 用）
 │  ├─ templates_B3_C6.csv/json       # 模板可读版本与元数据
 │  └─ standard_notes/                # 26 个标准音 WAV（B3…C6）+ 频率索引
-├─ tests/test_m3.py                  # 板块3 单元测试
-├─ docs/                             # 计划书、模块文档
+├─ docs/                             # 计划书、模块文档、实验报告模板
 ├─ demo.py                           # 组长写的完整 Demo（仅 numpy，可独立运行）
+├─ TODOLIST.md                       # 收尾任务清单（报告 + 答辩分工）
 └─ requirements.txt
 ```
 
@@ -81,7 +82,7 @@ python -m venv .venv
 
 主程序 `src/main.py` 只做串联与展示，不重复实现算法。各模块文档：
 
-- 板块1：[docs/M1/README.md](docs/M1/README.md)、[docs/音频前期处理脚本计划.md](docs/音频前期处理脚本计划.md)
+- 板块1：[docs/M1/README.md](docs/M1/README.md)
 - 板块3：[docs/M3/README.md](docs/M3/README.md)
 - 板块5：[docs/M5/README.md](docs/M5/README.md)
 
@@ -103,11 +104,19 @@ python -m venv .venv
 
 ## 测试
 
+各板块自带命令行自检（`tests/` 下的单元测试已在收尾清理中移除）：
+
 ```bat
-.venv\Scripts\python.exe -m unittest discover -s tests -v
 .venv\Scripts\python.exe src\match_filter_decision.py        # 板块4 自检（含论文表3/表4 对照）
 .venv\Scripts\python.exe -m src.segment_notes                # 板块2 端点检测自检
 .venv\Scripts\python.exe src\calc_goertzel_spectrum.py       # 板块3 自检
+```
+
+`data/test_audio/` 下有 piano / saw / square / triangle 四种波形的 C4–C5 音阶，
+可直接喂给主程序做波形对比与鲁棒性测试：
+
+```bat
+.venv\Scripts\python.exe -m src.main --wav data\test_audio\saw\saw_C4-C5_scale.wav
 ```
 
 `demo.py` 是组长的独立参考实现（只用 numpy、自带合成音与自检），可与之对照：
@@ -123,7 +132,7 @@ python -m venv .venv
 | 分支 | 组员 | 内容 |
 |---|---|---|
 | `preprocess` | Skywich | 板块1（`src/preprocess.py` 等）及前期处理设计文档 |
-| `calc_goertzel_spectrum` | 天启 | 板块3 + `tests/test_m3.py` + `docs/M3/` |
+| `calc_goertzel_spectrum` | 天启 | 板块3 + `docs/M3/` |
 | `match_filter_decision` | saku | 板块4 |
 | `gui` | FeO | 板块5 GUI、26 个标准音 WAV、模板矩阵 |
 | `segment_notes` | banS | 分支无实际代码改动，板块2 由组长按计划书接口生成 |
