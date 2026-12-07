@@ -28,7 +28,6 @@ python -m venv .venv
 ├─ src/
 │  ├─ preprocess.py                  # 板块1 音频前期处理（读wav/归一化/分帧）
 │  ├─ preprocess_m.py                # 板块1 历史文件名兼容入口
-│  ├─ demo_preprocess.py             # 板块1 自检脚本（生成 demo 音频并画图）
 │  ├─ segment_notes.py               # 板块2 时域端点检测与单音切分
 │  ├─ calc_goertzel_spectrum.py      # 板块3 Goertzel 离散谱 + L2 归一化
 │  ├─ match_filter_decision.py       # 板块4 匹配滤波与最大值判决
