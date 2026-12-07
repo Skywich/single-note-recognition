@@ -1,5 +1,7 @@
 # 本项目运行所需的最小依赖
 # 安装：.venv\Scripts\python.exe -m pip install -r requirements.txt
 numpy>=2.0
+# 板块1 preprocess：读 WAV（24/32bit、立体声）
 scipy>=1.7
+# 板块5 GUI：波形绘图
 matplotlib>=3.5
