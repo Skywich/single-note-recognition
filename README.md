@@ -83,7 +83,7 @@ python -m venv .venv
 
 主程序 `src/main.py` 只做串联与展示，不重复实现算法。各模块文档：
 
-- 板块1：[docs/音频前期处理脚本计划.md](docs/音频前期处理脚本计划.md)
+- 板块1：[docs/M1/README.md](docs/M1/README.md)、[docs/音频前期处理脚本计划.md](docs/音频前期处理脚本计划.md)
 - 板块3：[docs/M3/README.md](docs/M3/README.md)
 - 板块5：[docs/M5/README.md](docs/M5/README.md)
 
