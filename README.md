@@ -6,7 +6,7 @@
 
 - Windows 10/11 x64
 - Python 3.13（项目内 `.venv` 由 `D:\Miniforge3\python.exe` 创建）
-- numpy（见 `requirements.txt`）
+- numpy / scipy / matplotlib（见 `requirements.txt`）
 
 项目内已经带好 Windows 虚拟环境：
 
@@ -37,19 +37,26 @@ python -m venv .venv
 python demo.py
 ```
 
-## 最终成品框架
+## 各板块模块（组员提交代码）
 
-```bat
-.venv\Scripts\python.exe frame.py --check
-.venv\Scripts\python.exe frame.py --templates data\templates --audio data\test.wav
-.venv\Scripts\python.exe frame.py --gui
-```
+五个板块的实现正在从各自分支合并进 `main`，合并完成后统一放入 `src/`，
+由主程序按模块调用。当前已合并：
 
-`frame.py` 中五个板块均为占位，填完对应函数后即可联调。
+| 板块 | 负责人 | 交付文件 | 对外接口 |
+|---|---|---|---|
+| 1 音频前期处理 | Skywich | `src/preprocess.py`、`src/preprocess_m.py`、`src/demo_preprocess.py` | `preprocess(audio_path, frame_ms=25, hop_ms=10) -> dict` |
+| 2 音频时域处理 | banS | 待生成 `src/segment_notes.py` | `segment_notes(data_dict) -> list[np.ndarray]` |
+| 3 音频频域处理 | 天启 | 合并中 | `calc_goertzel_spectrum(note_signal, sr, target_freqs) -> np.ndarray` |
+| 4 匹配滤波与判决 | saku | 合并中 | `match_filter_decision(S_i, templates) -> (idx, max_corr)` |
+| 5 GUI 与标准音 | FeO | 合并中 | `RecognitionGUI` / `launch_gui` |
+
+模块 1 的详细说明见 [docs/音频前期处理脚本计划.md](docs/音频前期处理脚本计划.md)，
+实现说明见根目录分支合并记录与后续 `src/` 内各文件 docstring。
 
 ## 文件
 
-- `demo.py`：完整可运行的单音 + 乐句识别 Demo
-- `frame.py`：五人小组最终成品框架（各板块 `NotImplementedError` 占位）
+- `demo.py`：完整可运行的单音 + 乐句识别 Demo（组长的参考实现，仅依赖 numpy）
+- `src/`：各板块模块（合并完成后统一放这里）
+- `data/`：测试音频与标准音数据
 - `requirements.txt`：Windows 环境依赖
 - `.venv/`：Windows 虚拟环境，不要提交到 git

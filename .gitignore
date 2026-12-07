@@ -1,10 +1,39 @@
-# ide generate
-.idea/*
+# IDE 本地配置（PyCharm / VS Code）
+.idea/
+.vscode/
 
-#demo环境
-.venv/*
+# Python 运行产生的缓存
 __pycache__/
+*.py[cod]
+*.pyo
 *.pyc
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
 
-#创建测试音频用的reaper工程
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# demo / 预处理脚本生成的画图与音频输出
+output/
+demo_audio/
+data/demo_*
+
+# 本地临时检查目录（不入库）
+.scratch_*/
+
+# 创建测试音频用的 reaper 工程
 ./generate_test_audio/*
+
+# 个人学习笔记（不随仓库提交）
+docs/preprocess代码逐行详解.md
+
+# Windows / Office / 系统临时文件
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*.docx
+*.log
