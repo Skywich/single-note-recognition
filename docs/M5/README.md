@@ -2,6 +2,13 @@
 
 本文件夹对应课程项目计划书中第 5 号成员“GUI 设计 + 26 个标准音原始数据/归一化序列”任务。
 
+> **合并说明（组长）**：本分支已合并进 `main`，文件位置统一为：
+> `src/gui.py`、`src/generate_standard_notes.py`、`src/build_templates.py`；
+> 26 个标准音 WAV 在 `data/standard_notes/`，模板矩阵在 `data/templates_B3_C6.npy`。
+> `build_templates.py` 已改为直接调用组内 M1 预处理 → M2 切分 → M3 Goertzel 的流水线
+> （不再依赖 soundfile）。GUI 用法：`python -m src.main --gui`。
+> 下文保留组员原始说明，其中“与 gui.py 同一目录”现在指 `src/`。
+
 ## 1. 本成员交付内容
 
 | 文件/目录 | 用途 | 交给谁/如何使用 |
