@@ -44,8 +44,11 @@ if str(SRC_DIR) not in sys.path:
 
 from calc_goertzel_spectrum import NOTE_NAMES, TARGET_FREQS  # noqa: E402
 
-#: 26 个标准音的数据文件（合并后统一放在仓库 data/standard_notes/）
-DATA_DIR = SRC_DIR.parent / "data"
+#: 数据目录：源码运行时为仓库根目录 data/；PyInstaller 单文件运行时为解包目录 data/
+if getattr(sys, "frozen", False):
+    DATA_DIR = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent)) / "data"
+else:
+    DATA_DIR = SRC_DIR.parent / "data"
 
 
 
